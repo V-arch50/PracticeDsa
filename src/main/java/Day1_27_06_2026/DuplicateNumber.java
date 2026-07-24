@@ -76,39 +76,45 @@ import java.util.HashSet;
  */
 
 public class DuplicateNumber {
+//
+//    /*public static int finddublicate(int [] nums){
+//        HashSet<Integer> seen = new HashSet<Integer>();
+//
+//        for(int i = 0; i<nums.length;i++){
+//            if(seen.contains(nums[i])){
+//                return nums[i];
+//            }else{
+//                seen.add(nums[i]);
+//            }
+//        }
+//        return -1;
+//    }*/
 
-    /*public static int finddublicate(int [] nums){
-        HashSet<Integer> seen = new HashSet<Integer>();
-
-        for(int i = 0; i<nums.length;i++){
-            if(seen.contains(nums[i])){
-                return nums[i];
-            }else{
-                seen.add(nums[i]);
-            }
-        }
-        return -1;
-    }*/
-
-    public static int tortoisehare(int[] nums){
-        int tortoise =0;
-        int hare = 0;
+    public int findDuplicate(int[] nums){
+        int t =0;
+        int h = 0;
         do {
-            tortoise = nums[tortoise];
-            hare = nums[nums[hare]];
-        }while (tortoise!=hare);
-        return tortoise;
-    }
-
-    public static void main(String[] args) {
-       /* int[] nums1 = {1,3,4,2,2};
-        int[] nums2 = {3,1,3,4,2};
-        int[] nums3 = {3,3,3,3,3};
-        System.out.println(finddublicate(nums1));
-        System.out.println(finddublicate(nums2));
-        System.out.println(finddublicate(nums3));*/
-
-        int[] nums = {1,3,4,2,2};
-        System.out.println("They met at: " +DuplicateNumber.tortoisehare(nums));
+            t = nums[t];
+            h = nums[nums[h]];
+        }while (t!=h);
+        t=0;
+        while(t!=h){
+            t = nums[t];
+            h=nums[h];
+        }
+        return t;
     }
 }
+
+//    public static void main(String[] args) {
+//        int[] nums1 = {1,3,4,2,2};
+//        int[] nums2 = {3,1,3,4,2};
+//        int[] nums3 = {3,3,3,3,3};
+//        System.out.println(findDuplicate(nums1));
+//        System.out.println(findDuplicate(nums2));
+//        System.out.println(findDuplicate(nums3));
+//
+//       /* int[] nums = {1,3,4,2,2};
+//        System.out.println("They met at: " +DuplicateNumber.tortoisehare(nums));*/
+//    }
+
